@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-sans: 'Inter', sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+    
+    --color-background: #0A0A0A;
+    --color-foreground: #FFFFFF;
+    --color-primary: #00FF94;
+    --color-muted-foreground: #404040;
+    --color-border: #1A1A1A;
+    
+    --radius-none: 0;
+}
+
+:root {
+    --background: #0A0A0A;
+    --foreground: #FFFFFF;
+    --card: #0A0A0A;
+    --card-foreground: #FFFFFF;
+    --popover: #0A0A0A;
+    --popover-foreground: #FFFFFF;
+    --primary: #00FF94;
+    --primary-foreground: #0A0A0A;
+    --secondary: #1A1A1A;
+    --secondary-foreground: #FFFFFF;
+    --muted: #1A1A1A;
+    --muted-foreground: #404040;
+    --accent: #1A1A1A;
+    --accent-foreground: #00FF94;
+    --destructive: #FF0000;
+    --border: #1A1A1A;
+    --input: #1A1A1A;
+    --ring: #00FF94;
+    --chart-1: #00FF94;
+    --chart-2: #FFFFFF;
+    --chart-3: #404040;
+    --chart-4: #22c55e;
+    --chart-5: #16a34a;
+    --radius: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 14px;
+    }
+  html {
+    @apply font-sans;
+    }
+  h1 {
+    @apply font-heading font-black uppercase tracking-[-0.04em] leading-[0.85];
+    font-size: clamp(3rem, 10vw, 110px);
+  }
+}
+
+@layer components {
+  .label-mono {
+    @apply font-mono text-[12px] uppercase text-muted-foreground border-b border-muted-foreground pb-2 mb-2 block;
+  }
+  .stat-large {
+    @apply text-[48px] font-semibold tracking-tight;
+  }
+  .arch-box {
+    @apply border-2 border-foreground p-5 relative flex flex-col justify-center min-h-[140px];
+  }
+  .status-pill {
+    @apply bg-primary text-background px-4 py-2 font-black text-[14px] uppercase inline-block;
+  }
+}
